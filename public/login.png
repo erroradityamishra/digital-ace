@@ -1,0 +1,10 @@
+<!-- This is a placeholder SVG that will display in the README -->
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#f7f7f2" />
+  <text x="200" y="150" text-anchor="middle" fill="#565a63" font-size="24" dy=".3em">
+    Login Page Screenshot
+  </text>
+  <text x="200" y="180" text-anchor="middle" fill="#565a63" font-size="16" dy=".3em">
+  Aurora background with wave tracks, pill tabs, gradient headline
+  </text>
+</svg>

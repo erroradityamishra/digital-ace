@@ -1,0 +1,16 @@
+<!-- Placeholder dashboard screenshot SVG -->
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#f7f7f2" />
+  <text x="200" y="100" text-anchor="middle" fill="#565a63" font-size="24" dy=".3em">
+    Dashboard Screenshot
+  </text>
+  <text x="200" y="130" text-anchor="middle" fill="#565a63" font-size="16" dy=".3em">
+  5 metric cards, light/dark mode, progress chart
+  </text>
+  <rect x="100" y="180" width="50" height="50" fill="#087a55" />
+  <text x="125" y="210" text-anchor="middle" fill="#fff" font-size="12">E 85%</text>
+  <rect x="170" y="180" width="50" height="50" fill="#087a55" />
+  <text x="195" y="210" text-anchor="middle" fill="#fff" font-size="12">T 78%</text>
+  <rect x="240" y="180" width="50" height="50" fill="#087a55" />
+  <text x="265" y="210" text-anchor="middle" fill="#fff" font-size="12">S 40%</text>
+</svg>

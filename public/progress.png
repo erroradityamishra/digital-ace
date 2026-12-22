@@ -1,0 +1,19 @@
+<!-- Placeholder progress screenshot SVG -->
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#f7f7f2" />
+  <text x="200" y="100" text-anchor="middle" fill="#565a63" font-size="24" dy=".3em">
+    Progress Screenshot
+  </text>
+  <text x="200" y="130" text-anchor="middle" fill="#565a63" font-size="16" dy=".3em">
+  7-step journey map, reset button, completion %
+  </text>
+  <g fill="#087a55">
+    <rect x="80" y="160" width="40" height="40" />
+    <rect x="140" y="160" width="40" height="40" />
+    <rect x="200" y="160" width="40" height="40" />
+    <rect x="260" y="160" width="40" height="40" />
+    <rect x="320" y="160" width="40" height="40" />
+    <rect x="380" y="160" width="40" height="40" />
+  </g>
+  <text x="200" y="220" text-anchor="middle" fill="#565a63" font-size="14">Steps: 2 of 7 completed</text>
+</svg>

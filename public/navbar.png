@@ -1,0 +1,17 @@
+<!-- Placeholder navbar screenshot SVG -->
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#f7f7f2" />
+  <text x="200" y="100" text-anchor="middle" fill="#565a63" font-size="24" dy=".3em">
+    Topbar Screenshot
+  </text>
+  <text x="200" y="130" text-anchor="middle" fill="#565a63" font-size="16" dy=".3em">
+  Theme toggle, search, notifications, account
+  </text>
+  <g fill="#087a55">
+    <circle cx="50" cy="180" r="15" />
+    <circle cx="130" cy="180" r="15" />
+    <circle cx="210" cy="180" r="15" />
+    <circle cx="290" cy="180" r="15" />
+  </g>
+  <text x="100" y="240" text-anchor="middle" fill="#565a63" font-size="12">Theme • Search • Notifications • Account</text>
+</svg>

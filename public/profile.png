@@ -1,0 +1,15 @@
+<!-- Placeholder profile screenshot SVG -->
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#f7f7f2" />
+  <text x="200" y="100" text-anchor="middle" fill="#565a63" font-size="24" dy=".3em">
+    Profile Screenshot
+  </text>
+  <text x="200" y="130" text-anchor="middle" fill="#565a63" font-size="16" dy=".3em">
+  5-step onboarding, goal chips, textareas
+  </text>
+  <g fill="#087a55">
+    <rect x="80" y="160" width="120" height="40" rx="6" />
+    <rect x="80" y="210" width="120" height="40" rx="6" />
+  </g>
+  <text x="140" y="235" text-anchor="middle" fill="#565a63" font-size="12">Step 2: Choose Goal</text>
+</svg>
