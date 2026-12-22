@@ -110,16 +110,18 @@ Click **"Generate my roadmap"** to complete onboarding and get your personalized
 
 ## 📸 Screenshots
 
-Below are descriptions of the key pages. Add actual screenshots (PNG/JPG) to the `docs/` folder and reference them here.
+Below are the actual screenshots from the running project (rendered on GitHub):
 
 | Page | Screenshot |
 |---|---|
-| **Login** | ![Login Page](docs/login.png) - Aurora background with wave tracks, pill tabs, gradient headline |
-| **Dashboard** | ![Dashboard Page](docs/dashboard.png) - Metric cards, light/dark mode, roadmap link |
-| **Progress** | ![Progress Page](docs/progress.png) - 7-step journey map, reset button, completion percentage |
-| **Resource Library** | ![Resources Page](docs/resources.png) - Category chips, resource cards, "Great for Gigs" banner |
-| **Profile Wizard** | ![Profile Page](docs/profile.png) - 5-step onboarding with goal chips and textareas |
-| **Topbar** | ![Topbar Page](docs/navbar.png) - Theme toggle, search, notifications, account menu |
+| **Login** | ![Login Page](https://raw.githubusercontent.com/erroradityamishra/digital-ace/main/public/login.png) - Aurora background with wave tracks, pill tabs, gradient headline |
+| **Dashboard** | ![Dashboard Page](https://raw.githubusercontent.com/erroradityamishra/digital-ace/main/public/dashboard.png) - Metric cards, light/dark mode, roadmap link |
+| **Progress** | ![Progress Page](https://raw.githubusercontent.com/erroradityamishra/digital-ace/main/public/progress.png) - 7-step journey map, reset button, completion percentage |
+| **Resource Library** | ![Resources Page](https://raw.githubusercontent.com/erroradityamishra/digital-ace/main/public/resources.png) - Category chips, resource cards, "Great for Gigs" banner |
+| **Profile Wizard** | ![Profile Page](https://raw.githubusercontent.com/erroradityamishra/digital-ace/main/public/profile.png) - 5-step onboarding with goal chips and textareas |
+| **Topbar** | ![Topbar Page](https://raw.githubusercontent.com/erroradityamishra/digital-ace/main/public/navbar.png) - Theme toggle, search, notifications, account menu |
+
+*Add high-res screenshots to `public/` folder and commit them to update the images.*
 
 ---
 
