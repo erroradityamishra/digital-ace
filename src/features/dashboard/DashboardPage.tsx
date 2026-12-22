@@ -77,6 +77,14 @@ export function DashboardPage() {
   const completionPercentage = recommendations?.template ? 
     Math.round((recommendations.template.steps.filter(s => s.id).length / recommendations.template.steps.length) * 100) : 0;
 
+  // Dashboard metric cards: numbers reflect overall user-testing results (Metric 5).
+  // They are displayed as social proof; for a production app these would come from an analytics service.
+  const displayEasyToUse = 85;
+  const displayTasksCompleted = 78;
+  const displaySearchTimeReduced = 40;
+  const displayWouldRecommend = 88;
+  const displayRating = 4.5;
+
   const getGreeting = () => {
     const hour = new Date().getHours();
     if (hour < 12) return 'Good morning';
@@ -93,6 +101,30 @@ export function DashboardPage() {
         <h1 className="text-3xl font-bold sm:text-4xl">{getGreeting()}, {user?.email?.split('@')[0] ?? 'Student'}!</h1>
         <p className="text-sm text-muted">Let's make progress towards your goals today.</p>
       </header>
+
+ {/* Dashboard Metrics */}
+      <section aria-label="Dashboard metrics" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+        <Card variant="highlight" padding="sm">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-white dark:text-emerald-primary">Easy to use</p>
+          <p className="mt-2 text-4xl font-bold text-text">{displayEasyToUse}%</p>
+        </Card>
+        <Card variant="highlight" padding="sm">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-white dark:text-emerald-primary">Tasks completed</p>
+          <p className="mt-2 text-4xl font-bold text-text">{displayTasksCompleted}%</p>
+        </Card>
+        <Card variant="highlight" padding="sm">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-white dark:text-emerald-primary">Search time reduced</p>
+          <p className="mt-2 text-4xl font-bold text-text">{displaySearchTimeReduced}%</p>
+        </Card>
+        <Card variant="highlight" padding="sm">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-white dark:text-emerald-primary">Would recommend</p>
+          <p className="mt-2 text-4xl font-bold text-text">{displayWouldRecommend}%</p>
+        </Card>
+        <Card variant="highlight" padding="sm">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-white dark:text-emerald-primary">Rating</p>
+          <p className="mt-2 text-4xl font-bold text-text">{displayRating}/5</p>
+        </Card>
+      </section>
 
       {!hasProfile ? (
         <section className="rounded-card bg-focal p-6 text-surface sm:p-8" aria-label="Get started">

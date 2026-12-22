@@ -63,7 +63,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             {...props}
           />
           {rightIcon && (
-            <div className="absolute right-3.5 top-1/2 -translate-y-1/2 text-muted pointer-events-none" aria-hidden="true">
+            <div className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted">
               {rightIcon}
             </div>
           )}

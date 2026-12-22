@@ -1,6 +1,8 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../app/AuthProvider';
+import { useMockApi } from '../../lib/apiClient';
+import { supabase } from '../../lib/supabase';
 import { resolveAuthRedirect, type AuthRedirectState } from './redirect';
 import { normalizeCredentials, validateCredentials, type AuthMode } from './validation';
 import { Input } from '../../components/ui/Input';
@@ -11,19 +13,20 @@ interface AuthFormProps {
 }
 
 export function AuthForm({ mode }: AuthFormProps) {
-  const { signIn, signUp, configError } = useAuth();
+  const { signIn, signUp, resetPassword, configError } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [rememberMe, setRememberMe] = useState(mode === 'login');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const summaryRef = useRef<HTMLDivElement>(null);
+  const emailInputRef = useRef<HTMLInputElement>(null);
   const passwordInputRef = useRef<HTMLInputElement>(null);
+  const isPreview = useMockApi && !supabase;
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -42,7 +45,9 @@ export function AuthForm({ mode }: AuthFormProps) {
     try {
       if (mode === 'register') {
         await signUp(credentials.email, credentials.password);
-        setSuccess('Account created. Check your email to confirm your address, then sign in.');
+        setSuccess(
+          isPreview ? 'Account created — you are signed in.' : 'Account created. Check your email to confirm your address, then sign in.',
+        );
       } else {
         await signIn(credentials.email, credentials.password);
         navigate(resolveAuthRedirect(location.state as AuthRedirectState | null), { replace: true });
@@ -57,6 +62,28 @@ export function AuthForm({ mode }: AuthFormProps) {
   const togglePasswordVisibility = () => {
     setShowPassword(!showPassword);
     passwordInputRef.current?.focus();
+  };
+
+  const handleResetPassword = async () => {
+    setSubmitError(null);
+    setSuccess(null);
+    const emailError = validateCredentials('login', email, 'password').email;
+    if (emailError) {
+      setErrors({ email: emailError });
+      emailInputRef.current?.focus();
+      return;
+    }
+    setErrors({});
+    try {
+      await resetPassword(email.trim());
+      setSuccess(
+        isPreview
+          ? 'Preview mode: no email is sent. Sign in with any university email and a password.'
+          : 'Check your email for a password reset link.',
+      );
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'Unable to send a reset link. Please try again.');
+    }
   };
 
   const hasFieldErrors = Object.keys(errors).length > 0;
@@ -108,10 +135,13 @@ export function AuthForm({ mode }: AuthFormProps) {
             Student email or college ID
           </label>
           <Input
+            ref={emailInputRef}
             id="auth-email"
             name="email"
             type="email"
             autoComplete="email"
+            autoCapitalize="none"
+            spellCheck={false}
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             placeholder="you@university.edu"
@@ -125,13 +155,19 @@ export function AuthForm({ mode }: AuthFormProps) {
         </div>
 
         <div>
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <label htmlFor="auth-password" className="block text-label-md font-semibold text-text">
               Password
             </label>
-            <a href="#forgot" className="text-label-sm text-emerald-primary hover:underline font-label">
-              Forgot password?
-            </a>
+            {mode === 'login' ? (
+              <button
+                type="button"
+                onClick={handleResetPassword}
+                className="text-label-sm text-emerald-primary hover:underline font-label"
+              >
+                Forgot password?
+              </button>
+            ) : null}
           </div>
           <Input
             ref={passwordInputRef}
@@ -151,7 +187,8 @@ export function AuthForm({ mode }: AuthFormProps) {
                 type="button"
                 onClick={togglePasswordVisibility}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="text-muted hover:text-text transition-colors duration-state-change"
+                aria-pressed={showPassword}
+                className="w-10 h-10 inline-flex items-center justify-center rounded-full text-muted hover:text-text hover:bg-border/50 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focal"
               >
                 <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                   {showPassword ? 'visibility_off' : 'visibility'}
@@ -163,29 +200,22 @@ export function AuthForm({ mode }: AuthFormProps) {
           />
         </div>
 
-        {mode === 'login' && (
-          <div className="flex items-center justify-between pt-1">
-            <label className="inline-flex items-center gap-2 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={rememberMe}
-                onChange={(e) => setRememberMe(e.target.checked)}
-                className="rounded-sm border-border text-emerald-primary focus:ring-emerald-primary h-4 w-4"
-              />
-              <span className="font-body text-body-sm text-muted">Remember me for 30 days</span>
-            </label>
-          </div>
-        )}
-
         <Button
           type="submit"
           disabled={submitting || Boolean(configError)}
           fullWidth
           size="lg"
           isLoading={submitting}
+          className="auth-gemini__submit"
         >
           {mode === 'register' ? 'Create student account' : 'Sign in to Digital ACE'}
         </Button>
+
+        {isPreview ? (
+          <p className="font-body text-body-sm text-muted text-center">
+            Preview mode · any valid email and password signs you in
+          </p>
+        ) : null}
       </form>
     </div>
   );

@@ -1,6 +1,8 @@
 import { ProgressMetrics } from './ProgressMetrics';
 import { WeeklyActivityChart, useMockWeeklyData } from './WeeklyActivityChart';
 import { RecentlyCompleted, useMockCompletedItems } from './RecentlyCompleted';
+import { JourneySteps } from './JourneySteps';
+import { Button } from '../../components/ui/Button';
 
 export function ProgressPage() {
   const metrics = [
@@ -49,6 +51,28 @@ export function ProgressPage() {
           <RecentlyCompleted items={completedItems} />
         </div>
       </section>
+
+      <JourneySteps showCompleted />
+
+      {/* Reset Roadmap button */}
+      <div className="mt-6">
+        <Button
+          variant="danger"
+          size="sm"
+          onClick={async () => {
+        await fetch('/api/progress/reset', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        });
+        // refresh the page to see reset progress
+        window.location.reload();
+      }}
+        >
+          Reset roadmap progress
+        </Button>
+      </div>
     </div>
   );
 }

@@ -2,6 +2,7 @@ export async function apiFetch<T>(
   path: string,
   getAccessToken: () => Promise<string | null>,
   init: RequestInit = {},
+  retries = 0,
 ): Promise<T> {
   const headers = new Headers(init.headers);
   const token = await getAccessToken();
@@ -31,6 +32,12 @@ export async function apiFetch<T>(
       throw new Error(messages.join('; '));
     }
     throw new Error(`Request failed (${response.status}).`);
+  }
+
+  if (retries > 0) {
+    const delay = Math.pow(2, retries) * 500; // 500ms, 1s, 2s
+    await new Promise((resolve) => setTimeout(resolve, delay));
+    return apiFetch(path, getAccessToken, init, retries - 1);
   }
 
   return response.json() as Promise<T>;

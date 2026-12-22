@@ -1,5 +1,6 @@
 import { useState, type RefObject } from 'react';
 import { useAuth } from '../../app/AuthProvider';
+import { useTheme } from '../../app/ThemeProvider';
 import { Input } from '../ui/Input';
 import { Tooltip } from '../ui/Tooltip';
 
@@ -11,6 +12,7 @@ interface TopbarProps {
 
 export function Topbar({ menuOpen, menuRef, onOpenMenu }: TopbarProps) {
   const { user } = useAuth();
+  const { theme, setTheme } = useTheme();
   const [searchQuery, setSearchQuery] = useState('');
 
   return (
@@ -47,6 +49,7 @@ export function Topbar({ menuOpen, menuRef, onOpenMenu }: TopbarProps) {
             type="button"
             id="themeToggle"
             aria-label="Toggle light or dark theme"
+            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
             className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-border text-muted hover:bg-surface-container-low hover:text-text transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focal"
           >
             <span className="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>

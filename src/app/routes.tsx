@@ -35,7 +35,7 @@ export function AppRoutes() {
   return (
     <Suspense fallback={<PageLoader />}>
       <Routes>
-        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+        <Route path="/" element={<Navigate to="/login" replace />} />
         <Route path="/login" element={<AuthPage />} />
         <Route path="/register" element={<AuthPage />} />
 
@@ -49,7 +49,7 @@ export function AppRoutes() {
         <Route path="/career" element={<ProtectedShell><CareerGuidancePage /></ProtectedShell>} />
         <Route path="/settings" element={<ProtectedShell><SettingsPage /></ProtectedShell>} />
 
-        <Route path="*" element={<Navigate to="/dashboard" replace />} />
+        <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </Suspense>
   );

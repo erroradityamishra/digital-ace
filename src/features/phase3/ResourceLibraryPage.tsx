@@ -12,8 +12,9 @@ import { Select, type SelectOption } from '../../components/ui/Select';
 
 const EMPTY_FILTERS: ResourceFilters = { topic: '', skill: '', level: '', format: '', cost: '' };
 
-// shortcut: Great for Gigs URL pending verification; set the approved catalogue URL before enabling the outbound button
-const GREAT_FOR_GIGS_URL = '';
+// shortcut: Great for Gigs URL — set VITE_GREAT_FOR_GIGS_URL env var to enable the outbound button
+// without modifying this file. Default: empty (badge shows "Verified link pending").
+const GREAT_FOR_GIGS_URL = import.meta.env.VITE_GREAT_FOR_GIGS_URL ?? '';
 
 // Category chips mapping to API topic/skill filters; gigs categories open the Great for Gigs resource
 const CATEGORIES = [

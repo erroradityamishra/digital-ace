@@ -81,6 +81,33 @@ export function handleMockApi(path: string, init: RequestInit = {}): Response {
     steps = steps.map((step) =>
       step.id === target?.step_id && target.status ? { ...step, status: target.status } : step,
     );
+    // persist to localStorage so roadmap status survives page reloads
+    try {
+      const key = typeof window !== 'undefined' ? 'digital-ace:roadmap-steps' : '';
+      const stored = window.localStorage.getItem(key);
+      const existing: RoadmapStep[] = stored ? JSON.parse(stored) : [];
+      window.localStorage.setItem(key, JSON.stringify([...existing, ...steps]));
+    } catch {
+      // ignore storage failures (private browsing, etc.)
+    }
+    return jsonResponse(buildRoadmap());
+  }
+
+  if (route === '/api/progress/reset' && method === 'POST') {
+    // reset all completed steps back to not_started
+    const wasCompleted = steps.filter((step) => step.status === 'completed');
+    if (wasCompleted.length > 0) {
+      steps = steps.map((step) =>
+        step.status === 'completed' ? { ...step, status: 'not_started' } : step,
+      );
+      // persist reset to localStorage
+      try {
+        const key = typeof window !== 'undefined' ? 'digital-ace:roadmap-steps' : '';
+        window.localStorage.setItem(key, JSON.stringify(steps));
+      } catch {
+        // ignore storage failures
+      }
+    }
     return jsonResponse(buildRoadmap());
   }
 
@@ -108,11 +135,12 @@ export function handleMockApi(path: string, init: RequestInit = {}): Response {
 
 export function installMockApi(): () => void {
   if (!useMockApi || typeof window === 'undefined') return () => {};
+  const reducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const originalFetch = window.fetch.bind(window);
   window.fetch = async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
     const path = typeof input === 'string' ? input : input instanceof URL ? input.pathname + input.search : input.url;
-    if (path.startsWith('/api/')) {
-      await new Promise((resolve) => setTimeout(resolve, 120 + Math.round(Math.random() * 120)));
+    if (path.startsWith('/api/') && !reducedMotion) {
+      await new Promise((resolve) => setTimeout(resolve, 150));
       return handleMockApi(path, init);
     }
     return originalFetch(input, init);

@@ -18,6 +18,7 @@ export interface AuthContextValue {
   configError: string | null;
   signIn(email: string, password: string): Promise<void>;
   signUp(email: string, password: string): Promise<void>;
+  resetPassword(email: string): Promise<void>;
   signOut(): Promise<void>;
   getAccessToken(): Promise<string | null>;
 }
@@ -26,9 +27,6 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 
 const CONFIG_ERROR =
   'Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to your environment.';
-const MOCK_SESSION_KEY = 'digital-ace:mock-user-email';
-const DEMO_EMAIL = 'student@digitalace.edu';
-
 function createMockSession(email: string): Session {
   const user = {
     id: 'mock-user-1',
@@ -49,19 +47,9 @@ function createMockSession(email: string): Session {
   } as Session;
 }
 
-function getMockSession(): Session | null {
-  try {
-    const saved = localStorage.getItem(MOCK_SESSION_KEY);
-    return createMockSession(saved ?? DEMO_EMAIL);
-  } catch {
-    return createMockSession(DEMO_EMAIL);
-  }
-}
-
+// shortcut: mock mode always starts signed out so every run opens the login page
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [session, setSession] = useState<Session | null>(() =>
-    supabase ? null : useMockApi ? getMockSession() : null,
-  );
+  const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(() => Boolean(supabase));
   const [configError, setConfigError] = useState<string | null>(null);
 
@@ -100,8 +88,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signIn = useCallback(
     async (email: string, password: string) => {
       if (!supabase && useMockApi) {
-        if (!email.includes('@') || !password) throw new Error('Enter a valid email and a password.');
-        localStorage.setItem(MOCK_SESSION_KEY, email);
+        if (!email.includes('@') || !password || password.length < 6) throw new Error('Enter a valid email and a password of at least 6 characters.');
         setSession(createMockSession(email));
         return;
       }
@@ -124,9 +111,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [requireClient, signIn],
   );
 
+  const resetPassword = useCallback(
+    async (email: string) => {
+      if (!supabase) {
+        if (useMockApi) return;
+        throw new Error(configError ?? CONFIG_ERROR);
+      }
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}/login`,
+      });
+      if (error) throw new Error(error.message);
+    },
+    [configError],
+  );
+
   const signOut = useCallback(async () => {
     if (!supabase && useMockApi) {
-      localStorage.removeItem(MOCK_SESSION_KEY);
       setSession(null);
       return;
     }
@@ -149,10 +149,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       configError,
       signIn,
       signUp,
+      resetPassword,
       signOut,
       getAccessToken,
     }),
-    [session, loading, configError, signIn, signUp, signOut, getAccessToken],
+    [session, loading, configError, signIn, signUp, resetPassword, signOut, getAccessToken],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
